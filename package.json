@@ -12,11 +12,13 @@
     "next": "16.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "@vercel/blob": "2.8.1"
+    "@vercel/blob": "2.8.1",
+    "@netlify/blobs": "11.1.12"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.5",
     "postcss": "8.5.33",
-    "tailwindcss": "4.3.5"
+    "tailwindcss": "4.3.5",
+    "@netlify/plugin-nextjs": "5.16.11"
   }
 }

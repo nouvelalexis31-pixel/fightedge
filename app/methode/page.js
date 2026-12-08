@@ -39,7 +39,7 @@ export default async function Methode() {
           <li><b>API-Football (API-Sports)</b> : compositions et statistiques avancées, <b>actuellement indisponible</b> (compte suspendu) ; les compositions apparaissent seulement quand la source répond. <b>Sportmonks</b> : non branché.</li>
           <li><b>Flux RSS</b> de la presse sportive pour les actualités.</li>
         </ul>
-        <p><b>Bookmakers :</b> Betclic, Winamax, Unibet et PMU. ParionsSport, Bwin et Bet365 ne sont pas fournis par la source de cotes : ils sont absents plutôt qu'inventés. Les clés d'API se configurent dans les variables d'environnement du projet (ODDS_API_KEY, FOOTBALL_DATA_KEY, API_FOOTBALL_KEY) sur Vercel, jamais dans le code.</p>
+        <p><b>Bookmakers :</b> Betclic, Winamax, Unibet et PMU. ParionsSport, Bwin et Bet365 ne sont pas fournis par la source de cotes : ils sont absents plutôt qu'inventés. Les clés d'API se configurent dans les variables d'environnement du projet (ODDS_API_KEY, FOOTBALL_DATA_KEY, API_FOOTBALL_KEY) chez l'hébergeur (Netlify), jamais dans le code.</p>
       </div>
       <div className="card space-y-3 p-5">
         <h2 className="text-lg font-extrabold">Le modèle (version 1)</h2>

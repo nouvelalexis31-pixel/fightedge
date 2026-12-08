@@ -1,9 +1,10 @@
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 
 export const metadata = {
-  metadataBase: new URL("https://fightedge.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   openGraph: { title: "FightEdge — Pronos, cotes et scores en direct", description: "Pronos du jour analysés, cotes Betclic, Winamax, Unibet et PMU, scores en direct.", locale: "fr_FR", type: "website", siteName: "FightEdge" },
   title: { default: "FightEdge — Pronos, cotes et scores en direct", template: "%s · FightEdge" },
   description: "Pronos du jour analysés, comparateur de cotes Betclic, Winamax, Unibet et PMU, et scores en direct.",

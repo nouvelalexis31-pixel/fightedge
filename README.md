@@ -27,9 +27,15 @@ puis ouvrez http://localhost:3000
 npm run elo
 ```
 
-## Mettre en ligne
+## Mettre en ligne (Netlify)
 
-Le projet Vercel est relié à ce dépôt : chaque `git push` sur une branche crée une **preview**, et un push (ou une fusion) sur `main` met à jour **la production**.
+Le site est hébergé sur Netlify, relié à ce dépôt GitHub : chaque `git push` sur une branche crée une **preview**, et un push (ou une fusion) sur `main` met à jour **la production**.
+
+- Configuration : `netlify.toml` (compilation, Node 22, adaptateur Next.js).
+- Variables (clés d'API, `CRON_SECRET`…) : Netlify → *Site configuration* → *Environment variables* (voir `.env.example`).
+- Historique des pronos (bilan) : stocké dans **Netlify Blobs**, sans configuration.
+- Rafraîchissements automatiques à 6 h et 19 h (UTC) : `netlify/functions/refresh-cron.mjs`.
+- Reprise de l'ancien historique Vercel (une seule fois) : ajouter temporairement `BLOB_READ_WRITE_TOKEN` dans Netlify, ouvrir `/api/admin/migrate-blobs?key=VOTRE_CRON_SECRET` jusqu'à ce que `restant` vaille 0, puis retirer la variable.
 
 ## Organisation
 
@@ -38,4 +44,3 @@ Le projet Vercel est relié à ce dépôt : chaque `git push` sur une branche cr
 - `lib/` : le moteur : cotes (`odds.js`), modèle Poisson / Dixon-Coles (`edge.js`), règles apprises sur l'historique (`learned.js`), mouvements de cotes (`steam.js`), Elo tennis (`tennisElo.js`), pronos multi-sports (`sportpicks.js`)
 - `scripts/build-tennis-elo.mjs` : reconstruit le classement Elo tennis (exécuté automatiquement à chaque déploiement)
 
-> Déploiement automatique actif : chaque push sur `main` met à jour https://fightedge.vercel.app

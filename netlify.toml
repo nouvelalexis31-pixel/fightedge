@@ -1,0 +1,11 @@
+# Hébergement Netlify : chaque push sur GitHub déclenche une mise en ligne (main = production, autres branches = previews).
+[build]
+  command = "node scripts/build-tennis-elo.mjs lib/tennis_elo.json || true; npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
